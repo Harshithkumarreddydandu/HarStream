@@ -1,0 +1,82 @@
+services:
+  web:
+    build:
+      context: .
+      target: web
+      args:
+        VITE_TMDB_API_KEY: ${VITE_TMDB_API_KEY:-}
+    environment:
+      HARSTREAM_SITE: ${HARSTREAM_SITE:-${HARSTREAM_URL:?Set HARSTREAM_URL}}
+    ports:
+      - "${HARSTREAM_HTTP_BIND:-80}:80"
+      - "${HARSTREAM_HTTPS_BIND:-443}:443"
+    volumes:
+      - tls-data:/data
+      - caddy-config:/config
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      target: api
+    init: true
+    environment:
+      NODE_ENV: production
+      PORT: 5001
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      FRONTEND_ORIGIN: ${HARSTREAM_URL:?Set HARSTREAM_URL}
+      PUBLIC_BASE_URL: ${HARSTREAM_URL:?Set HARSTREAM_URL}
+      APP_URL: ${HARSTREAM_URL:?Set HARSTREAM_URL}
+      TRUST_PROXY: "1"
+      REDIS_URL: redis://redis:6379
+      TRANSCODE_CONCURRENCY: ${TRANSCODE_CONCURRENCY:-1}
+      TRANSCODE_TIMEOUT_MS: ${TRANSCODE_TIMEOUT_MS:-3600000}
+      MONGODB_URI: ${MONGODB_URI:-}
+      SMTP_HOST: ${SMTP_HOST:-smtp.gmail.com}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_REQUIRE_TLS: ${SMTP_REQUIRE_TLS:-true}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      EMAIL_FROM: ${EMAIL_FROM:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-https://api.openai.com/v1}
+      AI_MODEL: ${AI_MODEL:-}
+      AI_TIMEOUT_MS: ${AI_TIMEOUT_MS:-15000}
+      VIDEO_AI_EMBED_MODEL: ${VIDEO_AI_EMBED_MODEL:-}
+      TMDB_API_KEY: ${TMDB_API_KEY:-${VITE_TMDB_API_KEY:-}}
+    volumes:
+      - app-data:/app/data
+      - video-data:/app/storage
+    depends_on:
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:5001/api/health').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 4
+      start_period: 15s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+    restart: unless-stopped
+
+volumes:
+  tls-data:
+  caddy-config:
+  app-data:
+  video-data:
+  redis-data:

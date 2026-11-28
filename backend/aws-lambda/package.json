@@ -1,0 +1,9 @@
+{
+  "name": "harstream-media-trigger",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-mediaconvert": "^3.1077.0"
+  }
+}

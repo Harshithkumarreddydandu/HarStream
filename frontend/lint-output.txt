@@ -1,0 +1,318 @@
+
+> frontend@0.0.0 lint
+> eslint .
+
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/App.jsx
+  40:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  38 |
+  39 |     if (hasSeenIntro) {
+> 40 |       setShowIntro(false);
+     |       ^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  41 |       return;
+  42 |     }
+  43 |  react-hooks/set-state-in-effect
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/components/AdminStats.jsx
+  12:5  error  Error: Cannot access variable before it is declared
+
+`loadStats` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  10 |
+  11 |   useEffect(() => {
+> 12 |     loadStats();
+     |     ^^^^^^^^^ `loadStats` accessed before it is declared
+  13 |   }, []);
+  14 |
+  15 |   const loadStats = async () => {
+
+  13 |   }, []);
+  14 |
+> 15 |   const loadStats = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 16 |     try {
+     | ^^^^^^^^^
+> 17 |       const movies = await axios.get(
+     …
+     | ^^^^^^^^^
+> 28 |     }
+     | ^^^^^^^^^
+> 29 |   };
+     | ^^^^^ `loadStats` is declared here
+  30 |
+  31 |   return (
+  32 |     <div  react-hooks/immutability
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/components/ContinueWatching.jsx
+  10:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+   8 |
+   9 |   useEffect(() => {
+> 10 |     setMovies(getContinueWatching());
+     |     ^^^^^^^^^ Avoid calling setState() directly within an effect
+  11 |   }, []);
+  12 |
+  13 |   if (movies.length === 0) return null;  react-hooks/set-state-in-effect
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/components/HarAIButton.jsx
+  36:22  error  Error: Cannot call impure function during render
+
+`Date.now` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  34 |     setOpen(true);
+  35 |
+> 36 |     const tempAiId = Date.now();
+     |                      ^^^^^^^^^^ Cannot call impure function
+  37 |     setMessages((prev) => [
+  38 |       ...prev,
+  39 |       { id: tempAiId, sender: "ai", text: "I’m thinking through the best answer for you...", loading: true },  react-hooks/purity
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/components/HeroBanner.jsx
+  19:5  error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  17 |
+  18 |   useEffect(() => {
+> 19 |     setLoaded(false);
+     |     ^^^^^^^^^ Avoid calling setState() directly within an effect
+  20 |     if (movie) {
+  21 |       const img = new Image();
+  22 |       img.onload = () => setLoaded(true);  react-hooks/set-state-in-effect
+  27:6  warning  React Hook useEffect has a missing dependency: 'movie'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  react-hooks/exhaustive-deps
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/components/MoodDeck.jsx
+  6:3  error  'getComedyMovies' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/components/Navbar.jsx
+  8:3  error  'FaUserCircle' is defined but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/components/player/VideoPlayer.jsx
+   17:3   error    'FaUsers' is defined but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   no-unused-vars
+   18:3   error    'FaStepForward' is defined but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             no-unused-vars
+   19:3   error    'FaStepBackward' is defined but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            no-unused-vars
+   43:10  error    'isPiPEnabled' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     no-unused-vars
+   44:10  error    'subtitlesEnabled' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 no-unused-vars
+   52:26  error    'setSubtitleTracks' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                no-unused-vars
+  209:5   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  207 | useEffect(() => {
+  208 |   if (isPlaying) {
+> 209 |     handleMouseMove();
+      |     ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  210 |   } else {
+  211 |     setControlsVisible(true);
+  212 |   }  react-hooks/set-state-in-effect
+  213:4   warning  React Hook useEffect has a missing dependency: 'handleMouseMove'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          react-hooks/exhaustive-deps
+  219:3   error    'axios' is not defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      no-undef
+  223:16  error    'id' is not defined                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         no-undef
+  315:4   warning  React Hook useEffect has missing dependencies: 'toggleMute' and 'togglePlay'. Either include them or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            react-hooks/exhaustive-deps
+  419:9   error    'frameForward' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     no-unused-vars
+  425:9   error    'frameBackward' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    no-unused-vars
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/context/AuthContext.jsx
+   4:14  error  Fast refresh only works when a file only exports components. Move your React context(s) to a separate file  react-refresh/only-export-components
+  43:5   error  Unnecessary try/catch wrapper                                                                               no-useless-catch
+  68:5   error  Unnecessary try/catch wrapper                                                                               no-useless-catch
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/hooks/useMovies.js
+  39:6  warning  React Hook useEffect has a missing dependency: 'loadMovies'. Either include it or remove the dependency array  react-hooks/exhaustive-deps
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/pages/AIRecommendation.jsx
+    9:3   error    'getTopRatedMovies' is defined but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  no-unused-vars
+   42:10  error    'answer' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    no-unused-vars
+  225:7   error    Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  223 |   useEffect(() => {
+  224 |     if (langParam) {
+> 225 |       setLanguage(langParam);
+      |       ^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  226 |       setPreferredLanguage(langParam);
+  227 |     }
+  228 |  react-hooks/set-state-in-effect
+  233:6   warning  React Hook useEffect has a missing dependency: 'runAIQuery'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        react-hooks/exhaustive-deps
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/pages/AdminDashboard.jsx
+  9:5  error  Error: Cannot access variable before it is declared
+
+`fetchMovies` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+   7 |
+   8 |   useEffect(() => {
+>  9 |     fetchMovies();
+     |     ^^^^^^^^^^^ `fetchMovies` accessed before it is declared
+  10 |   }, []);
+  11 |
+  12 |   const fetchMovies = async () => {
+
+  10 |   }, []);
+  11 |
+> 12 |   const fetchMovies = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 13 |     try {
+     | ^^^^^^^^^
+> 14 |       const res = await axios.get(
+     …
+     | ^^^^^^^^^
+> 21 |     }
+     | ^^^^^^^^^
+> 22 |   };
+     | ^^^^^ `fetchMovies` is declared here
+  23 |
+  24 |   return (
+  25 |     <div  react-hooks/immutability
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/pages/History.jsx
+  8:5  error  Error: Cannot access variable before it is declared
+
+`loadHistory` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+   6 |
+   7 |   useEffect(() => {
+>  8 |     loadHistory();
+     |     ^^^^^^^^^^^ `loadHistory` accessed before it is declared
+   9 |   }, []);
+  10 |
+  11 |   const loadHistory = async () => {
+
+   9 |   }, []);
+  10 |
+> 11 |   const loadHistory = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 12 |     const user = JSON.parse(
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 13 |       localStorage.getItem("harstream_user")
+     …
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 22 |     setHistory(res.data);
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 23 |   };
+     | ^^^^^ `loadHistory` is declared here
+  24 |
+  25 |   return (
+  26 |     <div className="container py-5">  react-hooks/immutability
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/pages/Home.jsx
+  117:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  115 |
+  116 |   useEffect(() => {
+> 117 |     loadMovies();
+      |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  118 |   }, []);
+  119 |
+  120 |   if (loading) {  react-hooks/set-state-in-effect
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/pages/Login.jsx
+   26:11  error  'login' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               no-unused-vars
+   26:18  error  'register' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            no-unused-vars
+   45:7   error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  43 |     const rememberedEmail = localStorage.getItem("rememberEmail");
+  44 |     if (rememberedEmail) {
+> 45 |       setEmail(rememberedEmail);
+     |       ^^^^^^^^ Avoid calling setState() directly within an effect
+  46 |       setRemember(true);
+  47 |     }
+  48 |   }, []);  react-hooks/set-state-in-effect
+  116:13  error  'response' is assigned a value but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            no-unused-vars
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/pages/MovieDetails.jsx
+  38:18  error  'err' is defined but never used. Allowed unused caught errors must match /^_/u  no-unused-vars
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/pages/MyList.jsx
+  12:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  10 |
+  11 |   useEffect(() => {
+> 12 |     setMovies(getWatchlist());
+     |     ^^^^^^^^^ Avoid calling setState() directly within an effect
+  13 |   }, []);
+  14 |
+  15 |   return (  react-hooks/set-state-in-effect
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/pages/Profile.jsx
+    6:11  error  'FaSpinner' is defined but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      no-unused-vars
+    8:13  error  'FaStar' is defined but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         no-unused-vars
+    8:29  error  'FaEdit' is defined but never used. Allowed unused vars must match /^_/u                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         no-unused-vars
+  192:31  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  190 |   };
+  191 |
+> 192 |   useEffect(() => { if (user) loadProfileData(); }, [user]);
+      |                               ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  193 |
+  194 |   if (authLoading) {
+  195 |     return (  react-hooks/set-state-in-effect
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/pages/Upload.jsx
+  7:8   error  'status' is assigned a value but never used. Allowed unused vars must match /^_/u     no-unused-vars
+  7:16  error  'setStatus' is assigned a value but never used. Allowed unused vars must match /^_/u  no-unused-vars
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/pages/VideoPlayer.jsx
+  12:10  error  Parsing error: Identifier 'VideoPlayer' has already been declared
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/routes/user.js
+   1:1   error  'router' is not defined                                                         no-undef
+   5:21  error  'readDB' is not defined                                                         no-undef
+  14:5   error  'writeDB' is not defined                                                        no-undef
+  19:12  error  'err' is defined but never used. Allowed unused caught errors must match /^_/u  no-unused-vars
+  25:1   error  'router' is not defined                                                         no-undef
+  27:21  error  'readDB' is not defined                                                         no-undef
+  34:12  error  'err' is defined but never used. Allowed unused caught errors must match /^_/u  no-unused-vars
+
+✖ 52 problems (47 errors, 5 warnings)
+

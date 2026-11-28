@@ -1,0 +1,173 @@
+.har-demo {
+  --demo-ink: #f2f6f8;
+  --demo-muted: #a5b6c4;
+  --demo-accent: #a4f1df;
+  --demo-line: #2a3d4d;
+  min-height: 100vh;
+  color: var(--demo-ink);
+  background: radial-gradient(ellipse at 16% 0%, #172b3a 0, transparent 55%), #0b141d;
+}
+
+.har-demo__header,
+.har-demo__main {
+  width: min(100%, 1240px);
+  margin-inline: auto;
+  padding-inline: clamp(18px, 5vw, 55px);
+}
+
+.har-demo__header {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid var(--demo-line);
+}
+
+.har-demo__brand,
+.har-demo__app-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+  color: var(--demo-ink);
+}
+
+.har-demo__brand { font-size: 1.14rem; font-weight: 780; }
+.har-demo__brand img { flex: none; }
+.har-demo__app-link { color: var(--demo-muted); font-size: .9rem; white-space: nowrap; }
+.har-demo__app-link:hover { color: var(--demo-accent); }
+.har-demo__app-link svg { font-size: .75em; }
+
+.har-demo__main { padding-bottom: 56px; }
+.har-demo__hero { padding: clamp(32px, 5vw, 64px) 0 clamp(24px, 4vw, 38px); }
+.har-demo__hero h1 { margin: 0 0 12px; font-size: clamp(2.1rem, 5.3vw, 4.55rem); line-height: 1.02; letter-spacing: -.06em; }
+.har-demo__hero p { margin: 0; color: var(--demo-muted); font-size: clamp(.98rem, 2vw, 1.12rem); }
+
+.har-demo__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 330px);
+  align-items: start;
+  gap: clamp(18px, 3vw, 30px);
+}
+
+.har-demo__sample,
+.har-demo__window {
+  min-width: 0;
+  background: #111e2a;
+  border: 1px solid var(--demo-line);
+  border-radius: 16px;
+}
+
+.har-demo__viewer {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 15px 15px 0 0;
+  background: #050d15;
+}
+
+.har-demo__viewer:focus { outline: none; }
+.har-demo__viewer:focus-visible { box-shadow: inset 0 0 0 2px var(--demo-accent); }
+.har-demo__poster { display: grid; place-items: center; width: 100%; height: 100%; border: 0; color: var(--demo-ink); background: #172b3a; }
+.har-demo__poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.har-demo__poster::before { content: ""; position: absolute; inset: 0; z-index: 1; background: #09151d26; }
+.har-demo__poster span {
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: .55rem 1rem;
+  border: 1px solid #bbd0d594;
+  border-radius: 10px;
+  background: #0b1927e8;
+  font-weight: 720;
+}
+.har-demo__poster:hover span,
+.har-demo__poster:focus-visible span { background: var(--demo-accent); color: #0a2b28; border-color: var(--demo-accent); }
+.har-demo__player-loading { display: grid; height: 100%; place-items: center; color: var(--demo-muted); }
+
+.har-demo__caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+}
+
+.har-demo h2 { margin: 0; font-size: 1.18rem; font-weight: 740; }
+.har-demo__caption p { margin: 3px 0 0; color: var(--demo-muted); font-size: .87rem; }
+.har-demo__stream-status { color: var(--demo-accent); font-size: .9rem; }
+
+.har-demo__window { padding: clamp(15px, 3vw, 22px); }
+.har-demo__window-header { display: flex; align-items: center; gap: 9px; margin-bottom: 18px; }
+.har-demo__window-header span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; color: var(--demo-accent); background: #1c3d3f; }
+.har-demo__window fieldset { min-width: 0; margin: 0; }
+.har-demo__window legend { float: none; width: auto; margin-bottom: 8px; font-size: .92rem; font-weight: 700; }
+
+.har-demo__budgets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.har-demo__budgets button,
+.har-demo__secondary {
+  min-height: 42px;
+  padding: .4rem .3rem;
+  border: 1px solid #435b70;
+  border-radius: 8px;
+  background: #182b3b;
+  color: var(--demo-ink);
+  font-weight: 650;
+  font-size: .83rem;
+  white-space: nowrap;
+}
+
+.har-demo__budgets button[aria-pressed="true"] { border-color: var(--demo-accent); background: #203e40; color: var(--demo-accent); }
+.har-demo__buffer { display: flex; align-items: center; gap: 8px; margin-top: 12px; color: var(--demo-muted); font-size: .9rem; cursor: pointer; }
+.har-demo__buffer input { width: 17px; height: 17px; accent-color: var(--demo-accent); }
+
+.har-demo__saved { margin: 17px 0; padding-top: 13px; border-top: 1px solid var(--demo-line); }
+.har-demo__saved div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; color: var(--demo-muted); font-size: .88rem; }
+.har-demo__saved strong { color: var(--demo-ink); font-variant-numeric: tabular-nums; }
+.har-demo__saved small { color: var(--demo-muted); }
+.har-demo__saved progress { display: block; appearance: none; width: 100%; height: 5px; margin-top: 8px; border: 0; border-radius: 6px; }
+.har-demo__saved progress::-webkit-progress-bar { border-radius: 6px; background: #2a3d4d; }
+.har-demo__saved progress::-webkit-progress-value { border-radius: 6px; background: var(--demo-accent); }
+.har-demo__saved progress::-moz-progress-bar { border-radius: 6px; background: var(--demo-accent); }
+
+.har-demo__plan { display: grid; gap: 10px; }
+.har-demo__plan strong { font-size: 1.03rem; }
+.har-demo__plan p { margin: 1px 0 0; color: var(--demo-muted); font-size: .89rem; }
+
+.har-demo__primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  min-height: 44px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--demo-accent);
+  color: #0b2a26;
+  font-weight: 800;
+}
+.har-demo__primary:hover { background: #cffdef; }
+.har-demo__secondary:hover { border-color: var(--demo-accent); }
+
+.har-demo__details {
+  margin-top: 18px;
+  max-width: 760px;
+  color: var(--demo-muted);
+  font-size: .91rem;
+}
+.har-demo__details summary { width: fit-content; cursor: pointer; color: var(--demo-ink); }
+.har-demo__details p { margin: 8px 0 0; }
+
+.har-demo :where(a, button, input, summary):focus-visible { outline: 2px solid var(--demo-accent); outline-offset: 3px; }
+
+@media (max-width: 810px) {
+  .har-demo__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .har-demo :where(button, a) { transition: none; }
+}

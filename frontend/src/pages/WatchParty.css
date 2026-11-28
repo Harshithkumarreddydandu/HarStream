@@ -1,0 +1,63 @@
+.watch-party {
+  min-height: 100vh;
+  padding: clamp(24px, 5vw, 64px);
+  background: radial-gradient(ellipse at 4% 0%, #1b2845 0%, #0b1323 46%, #080e1a 100%);
+  color: #eef3fb;
+}
+.watch-party__back, .watch-party__heading, .watch-party__room-bar, .watch-party__room-bar > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.watch-party__back { width: fit-content; color: #bdcbe0; text-decoration: none; }
+.watch-party__heading { margin-top: 24px; }
+.watch-party__heading svg { color: #ff838f; font-size: 1.45rem; }
+.watch-party__heading h1 { margin: 0; font-size: clamp(1.9rem, 4vw, 3.15rem); }
+.watch-party__status { margin-block: 8px 14px; min-height: 1.5em; color: #ffd2a5; }
+.watch-party__lobby, .watch-party__room { display: grid; gap: 22px; align-items: start; }
+.watch-party__lobby { max-width: 870px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.watch-party__room { grid-template-columns: minmax(0, 1fr) minmax(255px, 330px); }
+.watch-party__panel {
+  display: grid;
+  gap: 14px;
+  padding: clamp(16px, 2.5vw, 25px);
+  border: 1px solid #31435f;
+  border-radius: 17px;
+  background: #121e33;
+}
+.watch-party__panel h2 { margin: 0; font-size: 1.25rem; }
+.watch-party__panel p { margin: 0; color: #bccbe0; }
+.watch-party label { color: #c9d7eb; font-size: .9rem; }
+.watch-party__panel input, .watch-party__panel select, .watch-party__invite input {
+  min-width: 0;
+  width: 100%;
+  padding: 10px 12px;
+  color: #f2f6ff;
+  background: #091426;
+  border: 1px solid #465d7f;
+  border-radius: 8px;
+}
+.watch-party button { border-radius: 8px; padding: 9px 13px; font-weight: 700; }
+.watch-party .video-player-container button { padding: 0; }
+.watch-party .video-player-container button:disabled { opacity: .45; cursor: default; }
+.watch-party__button { background: #ff7f8c; color: #261018; border: 1px solid #ff7f8c; width: fit-content; }
+.watch-party__button:disabled { opacity: .48; cursor: default; }
+.watch-party__secondary { background: #1e2c45; color: #f3f6fb; border: 1px solid #486183; white-space: nowrap; }
+.watch-party__room-bar { justify-content: space-between; margin-bottom: 12px; }
+.watch-party__room-bar span { color: #becde2; font-size: .9rem; }
+.watch-party__screen { border-radius: 15px; overflow: hidden; background: #050a13; }
+.watch-party__screen > p { margin: 0; padding: 30px; }
+.watch-party__invite { display: grid; gap: 6px; margin-top: 17px; }
+.watch-party__invite span, .watch-party__message-row { display: flex; gap: 8px; }
+.watch-party__chat-log { height: clamp(170px, 38vw, 345px); overflow-y: auto; overflow-wrap: anywhere; }
+.watch-party__chat-log p + p { margin-top: 12px; }
+.watch-party__chat-log strong { display: block; color: #f5f8fe; font-size: .86rem; }
+.watch-party__chat form { display: grid; gap: 6px; }
+.watch-party :focus-visible { outline: 2px solid #aecbff; outline-offset: 3px; }
+
+@media (max-width: 750px) {
+  .watch-party__lobby, .watch-party__room { grid-template-columns: 1fr; }
+  .watch-party__room-bar > div { flex-wrap: wrap; gap: 4px 10px; }
+  .watch-party .video-player-container--embedded .volume-control-wrapper { display: flex; }
+  .watch-party__screen .volume-slider { display: none; }
+}

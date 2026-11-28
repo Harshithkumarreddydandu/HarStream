@@ -1,0 +1,17 @@
+.footer{
+background:#000;
+padding:50px;
+text-align:center;
+color:white;
+margin-top:60px;
+}
+
+.footer h2{
+color:#E50914;
+margin-bottom:15px;
+}
+
+.footer p{
+color:#bbb;
+margin:8px;
+}

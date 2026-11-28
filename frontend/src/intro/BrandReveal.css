@@ -1,0 +1,15 @@
+.brand-reveal { position: fixed; inset: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; padding: 0; margin: 0; border: 0; background: #070c13; color: #f2ece2; overflow: hidden; }
+.brand-reveal::backdrop { background: #070c13; }
+.brand-reveal video { width: 100%; height: 100%; object-fit: contain; }
+.brand-reveal > button { position: absolute; right: clamp(20px, 4vw, 56px); bottom: clamp(28px, 5vw, 52px); display: flex; align-items: center; gap: 25px; padding: 12px 20px; border-radius: 30px; border: 1px solid #c0ad954d; background: #101823; color: #f2ece2; font: inherit; font-size: .85rem; cursor: pointer; }
+.brand-reveal > button:hover { background: #213042; border-color: #c0ad95; }
+.brand-reveal > button:focus-visible, .brand-preview a:focus-visible { outline: 2px solid #e7c6a0; outline-offset: 5px; }
+.brand-reveal__caption { position: absolute; left: clamp(20px, 4vw, 56px); bottom: 44px; font-size: .72rem; color: #9aa7b5; letter-spacing: .03em; }
+.brand-preview { min-height: 100vh; background: radial-gradient(ellipse at 50% 35%, #14212e, #070c13 70%); color: #f2ece2; padding: clamp(24px, 5vw, 64px); text-align: center; }
+.brand-preview__back { display: block; text-align: left; color: #b6c3d1; text-decoration: none; margin-bottom: 60px; }
+.brand-preview__eyebrow { text-transform: uppercase; letter-spacing: .2em; font-size: .7rem; color: #e7c6a0; }
+.brand-preview h1 { font-size: clamp(1.8rem, 5vw, 3rem); letter-spacing: -.03em; font-weight: 500; }
+.brand-preview > p:not(.brand-preview__eyebrow) { color: #a7b4c2; }
+.brand-preview video { display: block; width: min(100%, 960px); aspect-ratio: 16/9; margin: 32px auto 24px; border: 1px solid #c0ad952b; border-radius: 16px; box-shadow: 0 24px 80px #0005; }
+.brand-preview__download { display: inline-block; color: #e7c6a0; text-decoration: none; font-size: .86rem; padding: 12px 18px; border: 1px solid #e7c6a044; border-radius: 8px; }
+@media (max-width: 560px) { .brand-reveal__caption { bottom: 92px; right: 20px; text-align: center; } }

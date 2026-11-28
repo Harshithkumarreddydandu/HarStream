@@ -1,0 +1,192 @@
+.intro-container {
+  position: fixed;
+  inset: 0;
+  background: #030712;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.particle-wrapper {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+/* Background glowing orbs */
+.glow-orb {
+  position: absolute;
+  width: 650px;
+  height: 650px;
+  border-radius: 50%;
+  filter: blur(140px);
+  opacity: 0.25;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.blue-orb {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.45), transparent 70%);
+  top: -15%;
+  left: -15%;
+  animation: floatGlow 14s infinite alternate ease-in-out;
+}
+
+.red-orb {
+  background: radial-gradient(circle, rgba(239, 68, 68, 0.35), transparent 70%);
+  bottom: -15%;
+  right: -15%;
+  animation: floatGlow 18s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes floatGlow {
+  0% {
+    transform: translate(0, 0) scale(1);
+  }
+  50% {
+    transform: translate(60px, 40px) scale(1.1);
+  }
+  100% {
+    transform: translate(-30px, -50px) scale(0.9);
+  }
+}
+
+/* Laser Layer & Lasers */
+.laser-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.laser {
+  position: absolute;
+  width: 100%;
+  height: 5px;
+}
+
+.laser-blue {
+  top: 48%;
+  background: linear-gradient(90deg, transparent, #00f0ff 40%, #00f0ff 60%, transparent);
+  box-shadow: 0 0 35px #00f0ff, 0 0 10px #00f0ff;
+}
+
+.laser-red {
+  top: 52%;
+  background: linear-gradient(90deg, transparent, #ff007a 40%, #ff007a 60%, transparent);
+  box-shadow: 0 0 35px #ff007a, 0 0 10px #ff007a;
+}
+
+/* Collision Flash */
+.collision-flash {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 120px #ffffff, 0 0 50px #00f0ff, 0 0 50px #ff007a;
+  z-index: 4;
+  left: calc(50% - 15px);
+  top: calc(50% - 15px);
+  pointer-events: none;
+}
+
+/* Brand Reveal Content */
+.reveal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 5;
+  pointer-events: none;
+  text-align: center;
+}
+
+.logo-glow-wrapper {
+  margin-bottom: 30px;
+  filter: drop-shadow(0 0 35px rgba(37, 99, 235, 0.45));
+}
+
+.brand-title {
+  margin-top: 15px;
+  display: flex;
+  gap: 6px;
+  font-size: 68px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 2px;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.15);
+}
+
+.brand-char {
+  display: inline-block;
+  background: linear-gradient(135deg, #ffffff 40%, #e2e8f0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-subtitle {
+  margin-top: 18px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+/* Skip Button */
+.skip-btn {
+  position: absolute;
+  top: 32px;
+  right: 32px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 12px 22px;
+  color: #cbd5e1;
+  font-family: "Outfit", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.35);
+}
+
+.skip-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(0, 240, 255, 0.35);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.2);
+}
+
+.skip-btn:active {
+  transform: translateY(0);
+}
+
+/* Mobile responsive fixes */
+@media (max-width: 768px) {
+  .brand-title {
+    font-size: 48px;
+    gap: 4px;
+  }
+  .brand-subtitle {
+    font-size: 11px;
+    letter-spacing: 5px !important;
+  }
+  .skip-btn {
+    top: 20px;
+    right: 20px;
+    padding: 10px 18px;
+    font-size: 13px;
+  }
+}

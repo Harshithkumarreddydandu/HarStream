@@ -1,0 +1,24 @@
+{$HARSTREAM_SITE} {
+	encode zstd gzip
+	root * /srv/harstream
+
+	@backend path /api /api/* /socket.io/* /streams/* /uploads/*
+	handle @backend {
+		reverse_proxy api:5001
+	}
+
+	@playlist path *.m3u8
+	header @playlist >Content-Type application/vnd.apple.mpegurl
+	@segment path *.ts
+	header @segment >Content-Type video/mp2t
+
+	@media path /demo/night-crossing/* /assets/*
+	handle @media {
+		file_server
+	}
+
+	handle {
+		try_files {path} /index.html
+		file_server
+	}
+}

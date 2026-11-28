@@ -1,0 +1,10 @@
+{
+  "watch": ["."],
+  "ignore": [
+    "logs/**",
+    "data/**",
+    "storage/**",
+    "*.log"
+  ],
+  "ext": "js,json"
+}

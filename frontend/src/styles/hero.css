@@ -1,0 +1,53 @@
+.hero{
+height:100vh;
+background-image:
+linear-gradient(to top,black,transparent),
+url("https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=1600&q=80");
+
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+padding-left:80px;
+}
+
+.overlay{
+max-width:650px;
+}
+
+.overlay h1{
+font-size:80px;
+margin-bottom:20px;
+line-height:1.1;
+}
+
+.overlay p{
+font-size:24px;
+line-height:1.6;
+margin-bottom:35px;
+}
+
+.buttons{
+display:flex;
+gap:20px;
+}
+
+.watch{
+background:white;
+color:black;
+padding:15px 35px;
+border:none;
+border-radius:5px;
+font-size:20px;
+cursor:pointer;
+}
+
+.info{
+background:rgba(109,109,110,.7);
+color:white;
+padding:15px 35px;
+border:none;
+border-radius:5px;
+font-size:20px;
+cursor:pointer;
+}

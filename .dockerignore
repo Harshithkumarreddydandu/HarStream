@@ -1,0 +1,13 @@
+.git
+.github
+**/.env
+**/.env.*
+**/.DS_Store
+**/node_modules
+**/.aws-sam
+backend/data
+backend/logs
+backend/storage
+docs
+frontend/dist
+*.zip

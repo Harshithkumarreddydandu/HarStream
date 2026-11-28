@@ -1,0 +1,11 @@
+.DS_Store
+*.zip
+**/node_modules/
+**/.env
+**/.env.*
+!**/.env.example
+backend/data/
+backend/logs/
+backend/storage/
+backend/.aws-sam/
+frontend/dist/

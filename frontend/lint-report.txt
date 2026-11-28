@@ -1,0 +1,266 @@
+
+> frontend@0.0.0 lint
+> eslint .
+
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/components/HeroBanner.jsx
+  11:5  error  Error: Cannot access variable before it is declared
+
+`loadMovies` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+   9 |
+  10 |   useEffect(() => {
+> 11 |     loadMovies();
+     |     ^^^^^^^^^^ `loadMovies` accessed before it is declared
+  12 |   }, []);
+  13 |
+  14 |   useEffect(() => {
+
+  22 |   }, [movies]);
+  23 |
+> 24 |   const loadMovies = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 25 |     const data = await getTrendingMovies();
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 26 |     setMovies(data.slice(0, 8));
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 27 |   };
+     | ^^^^^ `loadMovies` is declared here
+  28 |
+  29 |   if (movies.length === 0) return null;
+  30 |  react-hooks/immutability
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/components/Navbar.jsx
+  5:3  error  'FaSearch' is defined but never used  no-unused-vars
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/components/SearchBar.jsx
+  11:7  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+   9 |   useEffect(() => {
+  10 |     if (query.length < 2) {
+> 11 |       setResults([]);
+     |       ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  12 |       return;
+  13 |     }
+  14 |  react-hooks/set-state-in-effect
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/components/hero/HeroBanner.jsx
+  9:5  error  Error: Cannot access variable before it is declared
+
+`loadHero` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+   7 |
+   8 |   useEffect(() => {
+>  9 |     loadHero();
+     |     ^^^^^^^^ `loadHero` accessed before it is declared
+  10 |   }, []);
+  11 |
+  12 |   const loadHero = async () => {
+
+  10 |   }, []);
+  11 |
+> 12 |   const loadHero = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 13 |     const movies = await getTrendingMovies();
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 14 |
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 15 |     setMovie(
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 16 |       movies[Math.floor(Math.random() * movies.length)]
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 17 |     );
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 18 |   };
+     | ^^^^^ `loadHero` is declared here
+  19 |
+  20 |   if (!movie) return null;
+  21 |  react-hooks/immutability
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/components/movie/FavoriteButton.jsx
+  42:14  error  'err' is defined but never used  no-unused-vars
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/components/player/VideoPlayer.jsx
+  107:43  error    'event' is defined but never used                                                                                                                                                                                              no-unused-vars
+  107:50  error    'data' is defined but never used                                                                                                                                                                                               no-unused-vars
+  118:42  error    'event' is defined but never used                                                                                                                                                                                              no-unused-vars
+  118:49  error    'data' is defined but never used                                                                                                                                                                                               no-unused-vars
+  157:6   warning  React Hook useEffect has a missing dependency: 'onClose'. Either include it or remove the dependency array. If 'onClose' changes too often, find the parent component that defines it and wrap that definition in useCallback  react-hooks/exhaustive-deps
+  270:6   warning  React Hook useEffect has missing dependencies: 'skipForward', 'toggleMute', and 'togglePlay'. Either include them or remove the dependency array                                                                               react-hooks/exhaustive-deps
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/context/AuthContext.jsx
+  32:7   error  There is no `cause` attached to the symptom error being thrown                                                                  preserve-caught-error
+  45:7   error  There is no `cause` attached to the symptom error being thrown                                                                  preserve-caught-error
+  73:17  error  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/hooks/useMovies.js
+  30:1  error    Error: Cannot access variable before it is declared
+
+`loadMovies` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  28 | useEffect(()=>{
+  29 |
+> 30 | loadMovies();
+     | ^^^^^^^^^^ `loadMovies` accessed before it is declared
+  31 |
+  32 | },[]);
+  33 |
+
+  32 | },[]);
+  33 |
+> 34 | const loadMovies=async()=>{
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 35 |
+     | ^
+> 36 | dispatch(setTrending(await getTrendingMovies()));
+     …
+> 46 | dispatch(setSciFiMovies(await getSciFiMovies()));
+     | ^
+> 47 |
+     | ^
+> 48 | };
+     | ^^^ `loadMovies` is declared here
+  49 |
+  50 | }  react-hooks/immutability
+  32:3  warning  React Hook useEffect has a missing dependency: 'loadMovies'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           react-hooks/exhaustive-deps
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/main.jsx
+  1:8  error  'React' is defined but never used  no-unused-vars
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/pages/Admin.jsx
+   28:10  error  'transcodeStatus' is assigned a value but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             no-unused-vars
+   31:5   error  Error: Cannot access variable before it is declared
+
+`loadMovies` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  29 |
+  30 |   useEffect(() => {
+> 31 |     loadMovies();
+     |     ^^^^^^^^^^ `loadMovies` accessed before it is declared
+  32 |   }, []);
+  33 |
+  34 |   // Poll transcode status if a movie is transcoding
+
+  60 |   }, [transcodingMovieId]);
+  61 |
+> 62 |   const loadMovies = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 63 |     try {
+     | ^^^^^^^^^
+> 64 |       setLoadingMovies(true);
+     …
+     | ^^^^^^^^^
+> 71 |     }
+     | ^^^^^^^^^
+> 72 |   };
+     | ^^^^^ `loadMovies` is declared here
+  73 |
+  74 |   const handleFileChange = (e, type) => {
+  75 |     const file = e.target.files[0];  react-hooks/immutability
+   67:14  error  'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  no-unused-vars
+  139:14  error  'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  no-unused-vars
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/pages/Home.jsx
+  29:5  error  Error: Cannot access variable before it is declared
+
+`loadMovies` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  27 |
+  28 |   useEffect(() => {
+> 29 |     loadMovies();
+     |     ^^^^^^^^^^ `loadMovies` accessed before it is declared
+  30 |   }, []);
+  31 |
+  32 |   const loadMovies = async () => {
+
+  30 |   }, []);
+  31 |
+> 32 |   const loadMovies = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 33 |     try {
+     | ^^^^^^^^^
+> 34 |       // Load custom uploads
+     …
+     | ^^^^^^^^^
+> 47 |     setSciFi(await getSciFiMovies());
+     | ^^^^^^^^^
+> 48 |   };
+     | ^^^^^ `loadMovies` is declared here
+  49 |
+  50 |   return (
+  51 |     <MainLayout>  react-hooks/immutability
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/pages/MovieDetails.jsx
+   5:8   error    'LoadingSpinner' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         no-unused-vars
+  20:5   error    Error: Cannot access variable before it is declared
+
+`loadMovie` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  18 |
+  19 |   useEffect(() => {
+> 20 |     loadMovie();
+     |     ^^^^^^^^^ `loadMovie` accessed before it is declared
+  21 |   }, [id]);
+  22 |
+  23 |   const loadMovie = async () => {
+
+  21 |   }, [id]);
+  22 |
+> 23 |   const loadMovie = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 24 |     try {
+     | ^^^^^^^^^
+> 25 |       setLoading(true);
+     …
+     | ^^^^^^^^^
+> 48 |     }
+     | ^^^^^^^^^
+> 49 |   };
+     | ^^^^^ `loadMovie` is declared here
+  50 |
+  51 |   if (loading) {
+  52 |     return (  react-hooks/immutability
+  21:6   warning  React Hook useEffect has a missing dependency: 'loadMovie'. Either include it or remove the dependency array                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       react-hooks/exhaustive-deps
+  35:16  error    'err' is defined but never used                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    no-unused-vars
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/pages/Profile.jsx
+  17:7  error  Error: Cannot access variable before it is declared
+
+`loadProfileData` is accessed before it is declared, which prevents the earlier access from updating when this value changes over time.
+
+  15 |   useEffect(() => {
+  16 |     if (user) {
+> 17 |       loadProfileData();
+     |       ^^^^^^^^^^^^^^^ `loadProfileData` accessed before it is declared
+  18 |     }
+  19 |   }, [user]);
+  20 |
+
+  19 |   }, [user]);
+  20 |
+> 21 |   const loadProfileData = async () => {
+     |   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+> 22 |     try {
+     | ^^^^^^^^^
+> 23 |       setLoadingData(true);
+     …
+     | ^^^^^^^^^
+> 35 |     }
+     | ^^^^^^^^^
+> 36 |   };
+     | ^^^^^ `loadProfileData` is declared here
+  37 |
+  38 |   if (authLoading) return <div style={{ color: "white", textAlign: "center", padding: "50px" }}>Loading Session...</div>;
+  39 |   if (!user) return <Navigate to="/login" replace />;  react-hooks/immutability
+
+/Users/danduharshithkumarreddy/Desktop/HarStream/frontend/src/pages/Watch.jsx
+  38:18  error  'err' is defined but never used  no-unused-vars
+
+✖ 28 problems (24 errors, 4 warnings)
+

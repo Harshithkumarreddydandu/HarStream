@@ -1,0 +1,58 @@
+.hero-banner {
+  height: 100vh;
+  background: linear-gradient(
+      to right,
+      rgba(0,0,0,.9),
+      rgba(0,0,0,.4)
+    ),
+    url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1600&q=80");
+
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  padding: 80px;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.badge {
+  color: #E50914;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.hero-content h1 {
+  font-size: 80px;
+  margin: 20px 0;
+}
+
+.hero-content p {
+  font-size: 22px;
+  line-height: 1.7;
+}
+
+.hero-buttons {
+  margin-top: 40px;
+}
+
+.play-btn,
+.info-btn {
+  padding: 15px 35px;
+  margin-right: 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.play-btn {
+  background: white;
+}
+
+.info-btn {
+  background: rgba(255,255,255,.2);
+  color: white;
+}

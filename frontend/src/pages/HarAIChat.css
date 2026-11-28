@@ -1,0 +1,106 @@
+.harai-chat {
+  min-height: 100vh;
+  padding: clamp(24px, 6vw, 68px) clamp(16px, 5vw, 40px);
+  background: radial-gradient(ellipse at 12% 0%, #172b48, #0b1527 45%, #070d19);
+  color: #edf3fb;
+}
+.harai-chat__shell { max-width: 890px; margin: 0 auto; }
+.harai-chat__back, .harai-chat__header, .harai-chat__header > div {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.harai-chat__back { color: #b9cbe1; width: fit-content; text-decoration: none; }
+.harai-chat__header { justify-content: space-between; margin: 22px 0 14px; }
+.harai-chat__header h1 { font-size: clamp(2rem, 5vw, 3.4rem); margin: 0; }
+.harai-chat__header svg { color: #7bd8ee; font-size: 1.15rem; }
+.harai-chat button {
+  border: 1px solid #3b5678;
+  border-radius: 8px;
+  background: #13233a;
+  color: #e8f3ff;
+  padding: 8px 12px;
+  font-weight: 650;
+}
+.harai-chat button:disabled { opacity: .5; }
+.harai-chat :focus-visible { outline: 2px solid #8de5f9; outline-offset: 3px; }
+.harai-chat__conversation { display: grid; gap: 14px; min-height: 235px; }
+.harai-chat__start, .harai-chat__turn {
+  background: #102037;
+  border: 1px solid #314665;
+  padding: clamp(15px, 3vw, 24px);
+  border-radius: 14px;
+}
+.harai-chat__start h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); margin: 0 0 6px; }
+.harai-chat__start p, .harai-chat__status { color: #b9c9df; }
+.harai-chat__start button { display: block; margin-top: 8px; text-align: left; }
+.harai-chat__turn--user { justify-self: end; background: #1b3550; max-width: min(80%, 620px); }
+.harai-chat__turn > strong { color: #a9dce8; font-size: .85rem; }
+.harai-chat__turn > p { margin: 5px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.harai-chat__films { display: grid; gap: 8px; margin-top: 14px; }
+.harai-chat__film {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: #0d182a;
+  color: inherit;
+  text-decoration: none;
+}
+.harai-chat__film img { width: 45px; height: 62px; object-fit: cover; border-radius: 4px; background: #263d5d; }
+.harai-chat__film p { margin: 3px 0 0; font-size: .89rem; }
+.harai-chat__film span { display: block; color: #b7c9de; font-size: .8rem; }
+.harai-chat__follow-ups { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.harai-chat__compose { display: grid; gap: 5px; margin-top: 14px; }
+.harai-chat__compose > div { display: flex; align-items: stretch; gap: 8px; }
+.harai-chat__compose textarea {
+  flex: 1;
+  min-width: 0;
+  background: #091426;
+  color: inherit;
+  border: 1px solid #486283;
+  border-radius: 9px;
+  padding: 10px;
+}
+.harai-chat__compose button { background: #80d9eb; color: #102537; white-space: nowrap; }
+.harai-chat__error { color: #ffc7c2; }
+
+.harai-chat__shell { max-width: 1180px; }
+.harai-chat__intro { color: #b9c9df; margin: 0 0 28px; max-width: 600px; line-height: 1.6; }
+.harai-chat__workspace { display: grid; grid-template-columns: 235px minmax(0, 1fr); gap: 24px; align-items: start; }
+.harai-chat__history { padding: 18px; border: 1px solid #2a3d58; border-radius: 16px; background: #0c192acc; }
+.harai-chat__eyebrow { display: block; color: #91a9c3; font-size: .72rem; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 15px; }
+.harai-chat__history > button { display: block; text-align: left; width: 100%; margin: 7px 0; background: transparent; border-color: transparent; overflow-wrap: anywhere; font-size: .85rem; }
+.harai-chat__history > button[aria-current="true"] { background: #193249; border-color: #46758a; }
+.harai-chat__history small { display: block; color: #90a7c1; margin-top: 5px; font-weight: 400; }
+.harai-chat__history p { color: #a9bed5; font-size: .85rem; line-height: 1.65; }
+.harai-chat__guide { border-top: 1px solid #2b4059; margin-top: 22px; padding-top: 18px; }
+.harai-chat__guide strong { font-size: .85rem; }
+.harai-chat__guide a { color: #8de5f9; font-size: .82rem; }
+.harai-chat__connection { display: flex; align-items: center; gap: 8px; font-size: .77rem; color: #b5c8dd; margin: 0 0 16px; }
+.harai-chat__connection > span { width: 7px; height: 7px; border-radius: 50%; background: #d6af74; flex-shrink: 0; }
+.harai-chat__connection > span[data-mode="ready"] { background: #7de5bd; box-shadow: 0 0 12px #7de5bd55; }
+.harai-chat__start { background: linear-gradient(140deg, #172b43, #0e1c30); padding: clamp(20px, 4vw, 36px); }
+.harai-chat__start > p { line-height: 1.65; }
+.harai-chat__prompt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
+.harai-chat__prompt-grid button { margin: 0; padding: 16px; border-radius: 12px; background: #101f34; transition: background .15s, border-color .15s; }
+.harai-chat__prompt-grid button:hover { background: #1b334b; border-color: #80d9eb; }
+.harai-chat__prompt-grid strong, .harai-chat__prompt-grid span { display: block; }
+.harai-chat__prompt-grid span { color: #a9bed5; font-weight: 400; font-size: .8rem; margin-top: 6px; line-height: 1.5; }
+.harai-chat__compose { background: #0e1c30; border: 1px solid #314665; border-radius: 14px; padding: 14px; }
+.harai-chat__compose label { color: #a9bed5; font-size: .8rem; margin-bottom: 5px; }
+.harai-chat__compose textarea { resize: vertical; min-height: 68px; max-height: 220px; }
+.harai-chat__hint, .harai-chat__note { font-size: .72rem; color: #9fb5cc; line-height: 1.6; margin: 5px 0 0; }
+.harai-chat__turn { line-height: 1.7; }
+@media (max-width: 760px) {
+  .harai-chat__workspace { grid-template-columns: 1fr; }
+  .harai-chat__history { order: 2; }
+  .harai-chat__history > button { width: auto; display: inline-block; max-width: 100%; margin-right: 6px; }
+  .harai-chat__guide { display: none; }
+  .harai-chat__turn--user { max-width: 92%; }
+}
+@media (max-width: 440px) {
+  .harai-chat__prompt-grid { grid-template-columns: 1fr; }
+  .harai-chat__compose > div { flex-direction: column; }
+}
